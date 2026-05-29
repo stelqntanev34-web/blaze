@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="bg">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Blaze</title>
+
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+
+        <div class="logo">
+            Restaurant<span>Blaze</span>
+        </div>
+
+        <nav>
+
+            <a href="#home">Начало</a>
+            <a href="#menu">Меню</a>
+            <a href="#gallery">Галерия</a>
+            <a href="#reviews">Отзиви</a>
+            <a href="#contacts">Контакти</a>
+
+            <button class="btn-reservation" onclick="openModal()">
+                Резервация
+            </button>
+
+        </nav>
+
+    </header>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+
+        <div class="hero-content">
+
+            <h1>
+                Вкусът на
+                <span class="highlight">модерната</span>
+                кухня
+            </h1>
+
+            <p>
+                Изискана атмосфера, първокласни съставки и незабравимо изживяване.
+            </p>
+
+            <button class="btn-primary" onclick="openModal()">
+                Запази маса
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- MENU -->
+    <section id="menu" class="menu-section">
+
+        <h2>
+            Нашето
+            <span class="highlight">Меню</span>
+        </h2>
+
+        <div class="menu-container">
+
+            <div class="menu-item">
+
+                <h3>Black Burger</h3>
+
+                <p>
+                    Сочно телешко кюфте, чедър и специален сос.
+                </p>
+
+                <span class="price">
+                    18.90 лв.
+                </span>
+
+            </div>
+
+            <div class="menu-item">
+
+                <h3>Стек Blaze</h3>
+
+                <p>
+                    Крехко телешко бонфиле с билки.
+                </p>
+
+                <span class="price">
+                    32.50 лв.
+                </span>
+
+            </div>
+
+            <div class="menu-item">
+
+                <h3>Шоколадов Мус</h3>
+
+                <p>
+                    Белгийски шоколад и портокал.
+                </p>
+
+                <span class="price">
+                    9.50 лв.
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="gallery-section">
+
+        <h2>
+            Галерия
+            <span class="highlight">Импресии</span>
+        </h2>
+
+        <div class="gallery-grid">
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=600">
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=600">
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=600">
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=600">
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- REVIEWS -->
+    <section id="reviews" class="reviews-section">
+
+        <h2>
+            Какво казват
+            <span class="highlight">клиентите</span>
+        </h2>
+
+        <div class="reviews-container">
+
+            <div class="review-card">
+
+                <p class="review-text">
+                    "Невероятна атмосфера и много вкусна храна!"
+                </p>
+
+                <h4 class="review-author">
+                    - Иван Петров
+                </h4>
+
+            </div>
+
+            <div class="review-card">
+
+                <p class="review-text">
+                    "Един от най-добрите ресторанти, които сме посещавали."
+                </p>
+
+                <h4 class="review-author">
+                    - Мария Георгиева
+                </h4>
+
+            </div>
+            <div class="review-card">
+
+                <p class="review-text">
+                    "Уникална обстановка,перфектен персонал и уникално вкусна кухня..
+                    "
+                </p>
+
+                <h4 class="review-author">
+                    - Димитър Петров
+                </h4>
+
+            </div>
+            <div class="review-card">
+
+                <p class="review-text">
+                    "Обслужване страхотно, а бе всичко е супер ! Очарована съм!"
+                </p>
+
+                <h4 class="review-author">
+                    - Veneta Atanasova Veneta
+                </h4>
+
+            </div>
+            <div class="review-card">
+
+                <p class="review-text">
+                    "Прекрасна обстановка, много добро обслужване, страхотна кухня и купона там е винаги на макс☺️☺️☺️."
+                </p>
+
+                <h4 class="review-author">
+                    - Anichka Borisova
+                </h4>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- MODAL -->
+    <div id="reservationModal" class="modal">
+
+        <div class="modal-content">
+
+            <span class="close-modal" onclick="closeModal()">
+                &times;
+            </span>
+
+            <h3>
+                Направи Резервация
+            </h3>
+
+            <form onsubmit="submitReservation(event)">
+
+                <input id="resName" type="text" placeholder="Вашето име" required>
+
+                <input id="resPhone" type="tel" placeholder="Телефонен номер" required>
+
+                <input id="resDate" type="date" required>
+
+                <input id="resTime" type="time" required>
+
+                <input id="resGuests" type="number" placeholder="Брой хора" min="1" max="20" required>
+
+                <button type="submit" class="btn-primary">
+                    Изпрати
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer id="contacts">
+
+        <p>
+            © 2026 Restaurant Blaze
+        </p>
+
+    </footer>
+
+    <!-- SCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>

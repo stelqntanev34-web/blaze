@@ -1,0 +1,692 @@
+/* =========================
+   RESET
+========================= */
+@media (max-width: 768px) {
+
+    /* основен layout става вертикален */
+    .container {
+        flex-direction: column;
+        padding: 10px;
+    }
+
+    /* заглавия */
+    h1 {
+        font-size: 24px;
+        text-align: center;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    /* текст */
+    p {
+        font-size: 16px;
+        text-align: center;
+    }
+
+    /* снимки */
+    img {
+        width: 100%;
+        height: auto;
+        border-radius: 10px;
+    }
+
+    /* бутони */
+    button {
+        width: 100%;
+        padding: 12px;
+        font-size: 16px;
+    }
+
+    /* навигация */
+    nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #0f0f0f;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(60px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes glow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 15px rgba(255, 136, 0, 0.3);
+    }
+
+    50% {
+        box-shadow: 0 0 35px rgba(255, 136, 0, 0.7);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.04);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes floating {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 22px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(10px);
+
+    z-index: 999;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.logo {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #ff8800;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    font-size: 16px;
+    position: relative;
+    transition: 0.3s;
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+
+    width: 0%;
+    height: 2px;
+
+    background: #ff8800;
+    transition: 0.3s;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+nav a:hover {
+    color: #ff8800;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.btn-reservation,
+.btn-primary {
+    background: linear-gradient(135deg, #ff8800, #ff5500);
+    border: none;
+    color: white;
+    padding: 14px 26px;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+
+    transition: 0.35s;
+}
+
+.btn-reservation:hover,
+.btn-primary:hover {
+    transform: translateY(-4px) scale(1.03);
+    animation: glow 2s infinite;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    padding: 120px 20px;
+
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.72)),
+        url('images/blaze\ snimka\ background.jpg');
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.hero-content {
+    animation: fadeUp 1.2s ease;
+}
+
+.hero h1 {
+    font-size: 72px;
+    margin-bottom: 25px;
+    line-height: 1.1;
+}
+
+.highlight {
+    color: #ff8800;
+}
+
+.hero p {
+    font-size: 20px;
+    color: #d5d5d5;
+    margin-bottom: 35px;
+}
+
+/* =========================
+   SECTION TITLES
+========================= */
+
+section h2 {
+    text-align: center;
+    font-size: 48px;
+    margin-bottom: 60px;
+}
+
+/* =========================
+   MENU
+========================= */
+
+.menu-section {
+    padding: 120px 70px;
+}
+
+.menu-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.menu-item {
+    background: rgba(255, 255, 255, 0.04);
+
+    border: 1px solid rgba(255, 255, 255, 0.06);
+
+    border-radius: 24px;
+    padding: 30px;
+
+    transition: 0.4s;
+
+    backdrop-filter: blur(10px);
+
+    animation: fadeUp 1s ease;
+}
+
+.menu-item:hover {
+    transform: translateY(-12px) scale(1.02);
+    border-color: rgba(255, 136, 0, 0.5);
+
+    box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.4),
+        0 0 25px rgba(255, 136, 0, 0.2);
+}
+
+.menu-item h3 {
+    margin-bottom: 15px;
+    font-size: 24px;
+}
+
+.menu-item p {
+    color: #c9c9c9;
+    line-height: 1.6;
+}
+
+.price {
+    display: inline-block;
+    margin-top: 18px;
+
+    font-size: 22px;
+    font-weight: 800;
+    color: #ff8800;
+}
+
+/* =========================
+   GALLERY
+========================= */
+
+.gallery-section {
+    padding: 120px 70px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.gallery-item {
+    overflow: hidden;
+    border-radius: 24px;
+    position: relative;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+
+    transition: 0.5s;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.12) rotate(1deg);
+}
+
+/* =========================
+   REVIEWS
+========================= */
+
+.reviews-section {
+    padding: 120px 70px;
+}
+
+.reviews-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+.review-card {
+    background: rgba(255, 255, 255, 0.05);
+
+    padding: 35px;
+    border-radius: 24px;
+
+    border: 1px solid rgba(255, 255, 255, 0.05);
+
+    transition: 0.4s;
+}
+
+.review-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 30px rgba(255, 136, 0, 0.15);
+}
+
+.review-text {
+    color: #d4d4d4;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.review-author {
+    color: #ff8800;
+}
+
+/* =========================
+   MODAL
+========================= */
+
+.modal {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.78);
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 1000;
+
+    animation: fadeUp 0.4s ease;
+}
+
+.modal-content {
+    background: #181818;
+
+    width: 92%;
+    max-width: 450px;
+
+    padding: 40px;
+    border-radius: 28px;
+
+    position: relative;
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    animation: fadeUp 0.5s ease;
+}
+
+.modal-content h3 {
+    margin-bottom: 25px;
+    font-size: 30px;
+}
+
+.modal-content input {
+    width: 100%;
+    margin-bottom: 18px;
+
+    padding: 15px;
+
+    border-radius: 12px;
+    border: none;
+
+    background: #262626;
+    color: white;
+
+    font-size: 15px;
+}
+
+.modal-content input:focus {
+    outline: 2px solid #ff8800;
+}
+
+.close-modal {
+    position: absolute;
+    top: 18px;
+    right: 22px;
+
+    font-size: 30px;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.close-modal:hover {
+    color: #ff8800;
+    transform: rotate(90deg);
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    margin-top: 80px;
+    padding: 50px 20px;
+
+    background: #080808;
+    text-align: center;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+footer p {
+    color: #999;
+}
+
+/* =========================
+   SCROLLBAR
+========================= */
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #111;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(#ff8800, #ff5500);
+    border-radius: 20px;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 900px) {
+
+    header {
+        padding: 20px;
+    }
+
+    nav {
+        gap: 15px;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+
+    section h2 {
+        font-size: 38px;
+    }
+
+    .menu-section,
+    .gallery-section,
+    .reviews-section {
+        padding: 100px 25px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    nav a {
+        display: none;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .btn-primary,
+    .btn-reservation {
+        width: 100%;
+    }
+}
+
+/* =========================
+   SCROLL ANIMATIONS
+========================= */
+
+.menu-item,
+.gallery-item,
+.review-card,
+.hero-content {
+    opacity: 0;
+    transform: translateY(80px);
+    transition:
+        opacity 1s ease,
+        transform 1s ease;
+}
+
+.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================
+   EXTRA MODERN EFFECTS
+========================= */
+
+.menu-item {
+    position: relative;
+    overflow: hidden;
+}
+
+.menu-item::before {
+
+    content: '';
+
+    position: absolute;
+
+    top: -100%;
+    left: -100%;
+
+    width: 250%;
+    height: 250%;
+
+    background:
+        linear-gradient(45deg,
+            transparent,
+            rgba(255, 255, 255, 0.08),
+            transparent);
+
+    transform: rotate(25deg);
+
+    transition: 1s;
+}
+
+.menu-item:hover::before {
+    top: 100%;
+    left: 100%;
+}
+
+/* =========================
+   BUTTON EFFECT
+========================= */
+
+.btn-primary,
+.btn-reservation {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary::before,
+.btn-reservation::before {
+
+    content: '';
+
+    position: absolute;
+
+    top: 0;
+    left: -100%;
+
+    width: 100%;
+    height: 100%;
+
+    background:
+        linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.3),
+            transparent);
+
+    transition: 0.7s;
+}
+
+.btn-primary:hover::before,
+.btn-reservation:hover::before {
+    left: 100%;
+}
+
+/* =========================
+   GALLERY GLOW
+========================= */
+
+.gallery-item:hover {
+
+    transform: scale(1.03);
+
+    box-shadow:
+        0 0 30px rgba(255, 136, 0, 0.4);
+
+    transition: 0.5s;
+}
+
+/* =========================
+   FLOATING HERO
+========================= */
+
+.hero-content.show {
+    animation:
+        floating 4s ease-in-out infinite;
+}
+
+/* =========================
+   MODAL POPUP
+========================= */
+
+.modal-content {
+
+    animation:
+        popup 0.5s ease;
+}
+
+@keyframes popup {
+
+    0% {
+        transform: scale(0.7);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
